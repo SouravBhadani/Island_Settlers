@@ -1,0 +1,11 @@
+# Phase 1 acceptance
+- [x] Responsive web shell
+- [x] 3/4 player setup preview
+- [x] Solo-vs-AI and pass-and-play selection
+- [x] Seeded standard 19-hex board
+- [x] Standard terrain distribution
+- [x] 54 intersections and 72 edges
+- [x] Tokenless desert and non-adjacent 6/8 tokens
+- [x] Board generator unit tests
+- [ ] Run npm install, npm test and npm run build
+- [ ] Deploy through GitHub Pages
