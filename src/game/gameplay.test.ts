@@ -12,8 +12,11 @@ describe('Catan initial placement engine',()=>{
     const first=getLegalInitialSettlements(state)[0];
     const placed=placeInitialSettlement(state,first); expect(placed.ok).toBe(true); if(!placed.ok)return;
     state=placed.state;
-    expect(getLegalInitialRoads(state).length).toBe(2);
-    const illegal=placeInitialRoad(state,state.board.edges.find(e=>!e.intersectionA.includes('never')&&!e.intersectionB.includes('never')&&!e.adjacentHexIds.includes('not-a-hex'))!.id);
+    const expectedDegree=state.board.intersections.find(n=>n.id===first)!.adjacentEdgeIds.length;
+    expect(getLegalInitialRoads(state)).toHaveLength(expectedDegree);
+    const disconnected=state.board.edges.find(e=>e.intersectionA!==first&&e.intersectionB!==first)!;
+    const rejectedRoad=placeInitialRoad(state,disconnected.id);
+    expect(rejectedRoad.ok).toBe(false);
     const legalId=getLegalInitialRoads(state)[0];
     const road=placeInitialRoad(state,legalId); expect(road.ok).toBe(true); if(!road.ok)return;
     state=road.state;
